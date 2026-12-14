@@ -1,0 +1,343 @@
+{
+  "info": {
+    "_postman_id": "1fcb4fac-0b62-47bd-a919-5c4d6b2c86b9",
+    "name": "Catalago de Livros - atividade",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60428576",
+    "_collection_link": "https://go.postman.co/collection/60428576-1fcb4fac-0b62-47bd-a919-5c4d6b2c86b9?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Listar Todos os Livros",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Deve validar o code 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}books",
+          "host": [
+            "{{baseUrl}}books"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar livros por ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Deve validar o code 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}books/3",
+          "host": [
+            "{{baseUrl}}books"
+          ],
+          "path": [
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Livro inexistente - Erro",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Deve validar code 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test(\"Já existe um livro com este título e autor.\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}books/999999",
+          "host": [
+            "{{baseUrl}}books"
+          ],
+          "path": [
+            "999999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Criar Livro Valido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Validar code 200\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "pm.test(\"Deve Validar a mensagem de sucesso\", function () {",
+              "",
+              "    pm.expect(pm.response.text()).to.include(\"Livro criado com sucesso.\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"crio\",\n  \"author\": \"Jordman\",\n  \"description\": \"Romance naturalista que retrata a vida em um cortiço\",\n  \"category\": \"Literatura Brasileira\",\n  \"isbn\": \"978-85-260-1320-6\",\n  \"editor\": \"Editora Ática\",\n  \"language\": \"Português\",\n  \"publication_year\": 1890,\n  \"pages\": 312,\n  \"format\": \"Físico\",\n  \"total_copies\": 4,\n  \"available_copies\": 4\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}books",
+          "host": [
+            "{{baseUrl}}books"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Criar Livro sem Titulo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Deve validar code 500 \", function () {",
+              "    pm.response.to.have.status(500);",
+              "});",
+              "",
+              "pm.test(\"Deve Validar a mensagem de Erro\", function () {",
+              "",
+              "    pm.expect(pm.response.text()).to.include(\"Erro no titulo do livro\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": ,\n  \"author\": \"Jordman\",\n  \"description\": \"Romance naturalista que retrata a vida em um cortiço\",\n  \"category\": \"Literatura Brasileira\",\n  \"isbn\": \"978-85-260-1320-6\",\n  \"editor\": \"Editora Ática\",\n  \"language\": \"Português\",\n  \"publication_year\": 1890,\n  \"pages\": 312,\n  \"format\": \"Físico\",\n  \"total_copies\": 4,\n  \"available_copies\": 4\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}books",
+          "host": [
+            "{{baseUrl}}books"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Atualizar LIvros",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Deve validar code 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Atualizado com  sucesso\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"Livro atualizado com sucesso.\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Guitar hero\",\n  \"author\": \"Autor Atualizado\",\n  \"description\": \"Descrição atualizada do livro\",\n  \"category\": \"Categoria atualizada\",\n  \"editor\": \"Editora Atualizada\",\n  \"language\": \"Português\",\n  \"publication_year\": 2000,\n  \"pages\": 300,\n  \"format\": \"Físico\",\n  \"total_copies\": 10,\n  \"available_copies\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}books/3",
+          "host": [
+            "{{baseUrl}}books"
+          ],
+          "path": [
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Exclusão",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Validar code 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Mostrar mensagem de sucesso\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"Livro deletado com sucesso.\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}books/21",
+          "host": [
+            "{{baseUrl}}books"
+          ],
+          "path": [
+            "21"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cenario negativo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "bearer_token_121q",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_0otg",
+      "secret": true
+    }
+  ]
+}
