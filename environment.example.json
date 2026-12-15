@@ -1,0 +1,45 @@
+{
+  "id": "hub-de-leitura-localhost-example",
+  "name": "Localhost - exemplo (preencher localmente)",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "adminEmail",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "adminPassword",
+      "value": "",
+      "type": "secret",
+      "enabled": true
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "secret",
+      "enabled": true
+    },
+    {
+      "key": "bookTitle",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "createdBookId",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_at": "2026-12-15T00:00:00.000Z",
+  "_postman_exported_using": "ChatGPT"
+}

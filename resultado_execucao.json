@@ -1,0 +1,45 @@
+{
+	"id": "6b21984b94ac29861187444b",
+	"name": "Hub de Leitura - Testes de API com Postman",
+	"timestamp": "2026-12-15T19:43:08.440Z",
+	"collection_id": "F21d2DBAd0CFec919a763010",
+	"folder_id": 0,
+	"environment_id": "4d5d835e-f074-4430-96a1-0ce1e15dd615",
+	"totalPass": 15,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-15T19:43:07.096Z",
+	"totalFail": 0,
+	"results": [],
+	"count": 1,
+	"totalTime": 0,
+	"collection": {
+		"requests": [
+			{
+				"id": "3eB4E40672BCbb695cCAb49D"
+			},
+			{
+				"id": "dad781ae8Aa1E8f55391F6Dc"
+			},
+			{
+				"id": "A5Bef3f7Fb46BFaC062116B7"
+			},
+			{
+				"id": "2Eeb2cDF6AEAFc5Ff774f258"
+			},
+			{
+				"id": "1eCF4ec8C9b6a4E7DfB9d989"
+			},
+			{
+				"id": "E5Ef8F1aBB02f5B0db0ACaf5"
+			},
+			{
+				"id": "725fBe7dffa8D8EEF6EAc73E"
+			},
+			{
+				"id": "FBaFdEBdA3db9E03A40F7aBb"
+			}
+		]
+	}
+}
